@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: resume-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: RESUME_API_KEY
+        generateValue: true   # Render auto-generates a secret — copy it after deploy
+    plan: free
